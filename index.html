@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>110 Câu Trắc Nghiệm Triết Học Cute</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        :root {
+            --pink: #ff6b9d; --pink-bg: #fff5f8;
+            --blue: #4dabf7; --blue-bg: #e7f5ff;
+            --purple: #ae3ec9; --purple-bg: #f8f0fc;
+            --green: #40c057; --green-bg: #ebfbee;
+            --orange: #fd7e14; --orange-bg: #fff4e6;
+            --teal: #1098ad; --teal-bg: #e3fafc;
+            --rose: #f06595; --rose-bg: #fff0f6;
+            --indigo: #4c6ef5; --indigo-bg: #edf2ff;
+            --amber: #f59f00; --amber-bg: #fff9db;
+            --cyan: #15aabf; --cyan-bg: #e3fafc;
+            --lime: #82c91e; --lime-bg: #f4fce3;
+        }
+
+        body { background-color: #fdfbfb; font-family: 'Quicksand', sans-serif; padding: 40px 20px; margin: 0; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1.main-title { text-align: center; color: #ff6b9d; font-size: 2.5em; margin-bottom: 40px; }
+        
+        .lesson-section { border-radius: 30px; padding: 25px; margin-bottom: 50px; border: 3px solid transparent; }
+        .lesson-title { font-size: 1.8em; margin-bottom: 25px; text-align: center; font-weight: 700; }
+        
+        .quiz-card { background: white; border-radius: 15px; padding: 20px; margin-bottom: 15px; border: 2px dashed rgba(0,0,0,0.05); }
+        .question { font-weight: 700; margin-bottom: 12px; line-height: 1.5; font-size: 1.1em; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 10px 15px; margin: 5px 0; border-radius: 10px; background-color: #fafafa; border: 1px solid #f0f0f0; font-size: 0.95em; transition: 0.3s; }
+        
+        .correct { font-weight: 700; border-width: 2px !important; position: relative; }
+        .correct::after { content: ' ✨'; }
+        .label { font-weight: 700; margin-right: 8px; opacity: 0.7; }
+
+        /* Themes - Cập nhật màu chữ câu hỏi trùng màu theme */
+        .theme-1 { background-color: var(--pink-bg); border-color: var(--pink); } 
+        .theme-1 .lesson-title, .theme-1 .question { color: var(--pink); } 
+        .theme-1 .correct { background: #ffdae9; border-color: var(--pink); color: #c2185b; }
+
+        .theme-2 { background-color: var(--blue-bg); border-color: var(--blue); } 
+        .theme-2 .lesson-title, .theme-2 .question { color: var(--blue); } 
+        .theme-2 .correct { background: #d0ebff; border-color: var(--blue); color: #1971c2; }
+
+        .theme-3 { background-color: var(--purple-bg); border-color: var(--purple); } 
+        .theme-3 .lesson-title, .theme-3 .question { color: var(--purple); } 
+        .theme-3 .correct { background: #f3d9fa; border-color: var(--purple); color: #862e9c; }
+
+        .theme-4 { background-color: var(--green-bg); border-color: var(--green); } 
+        .theme-4 .lesson-title, .theme-4 .question { color: var(--green); } 
+        .theme-4 .correct { background: #d3f9d8; border-color: var(--green); color: #2b8a3e; }
+
+        .theme-5 { background-color: var(--orange-bg); border-color: var(--orange); } 
+        .theme-5 .lesson-title, .theme-5 .question { color: var(--orange); } 
+        .theme-5 .correct { background: #ffe8cc; border-color: var(--orange); color: #d9480f; }
+
+        .theme-6 { background-color: var(--teal-bg); border-color: var(--teal); } 
+        .theme-6 .lesson-title, .theme-6 .question { color: var(--teal); } 
+        .theme-6 .correct { background: #c5f6fa; border-color: var(--teal); color: #0c8599; }
+
+        .theme-7 { background-color: var(--rose-bg); border-color: var(--rose); } 
+        .theme-7 .lesson-title, .theme-7 .question { color: var(--rose); } 
+        .theme-7 .correct { background: #ffdeeb; border-color: var(--rose); color: #a61e4d; }
+
+        .theme-8 { background-color: var(--indigo-bg); border-color: var(--indigo); } 
+        .theme-8 .lesson-title, .theme-8 .question { color: var(--indigo); } 
+        .theme-8 .correct { background: #dbe4ff; border-color: var(--indigo); color: #364fc7; }
+
+        .theme-9 { background-color: var(--amber-bg); border-color: var(--amber); } 
+        .theme-9 .lesson-title, .theme-9 .question { color: var(--amber); } 
+        .theme-9 .correct { background: #fff3bf; border-color: var(--amber); color: #e67700; }
+
+        .theme-10 { background-color: var(--cyan-bg); border-color: var(--cyan); } 
+        .theme-10 .lesson-title, .theme-10 .question { color: var(--cyan); } 
+        .theme-10 .correct { background: #c5f6fa; border-color: var(--cyan); color: #0b7285; }
+
+        .theme-11 { background-color: var(--lime-bg); border-color: var(--lime); } 
+        .theme-11 .lesson-title, .theme-11 .question { color: var(--lime); } 
+        .theme-11 .correct { background: #e9fac8; border-color: var(--lime); color: #5c940d; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="main-title">HaUI KST</h1>
+
+    <section class="lesson-section theme-1">
+        <div class="lesson-title">Bài 1: Sự ra đời của Triết học Mác</div>
+        <div class="quiz-card"><div class="question">Câu 1: Các Mác và Ph. Ăngghen đã kế thừa yếu tố nào của triết học F. Hêghen?</div><ul><li>a. Chủ nghĩa duy vật</li><li>b. Phép siêu hình</li><li>c. Chủ nghĩa duy tâm</li><li class="correct">d. Phép biện chứng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Đại biểu tiêu biểu của triết học cổ điển Đức là:</div><ul><li>a. Ricacdo</li><li class="correct">b. Hêghen</li><li>c. Xanhximong</li><li>d. Phurie</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Một trong ba phát minh khoa học làm tiền đề cho sự ra đời của triết học Mác là:</div><ul><li>a. Phát hiện ra tia X</li><li class="correct">b. Học thuyết tiến hóa</li><li>c. Thuyết tương đối</li><li>d. Hiện tượng phóng xạ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Thuyết tế bào chứng minh cho luận điểm nào sau đây của chủ nghĩa duy vật biện chứng?</div><ul><li>a. Mối liên hệ phổ biến</li><li class="correct">b. Tính thống nhất vật chất</li><li>c. Quan điểm lịch sử, cụ thể</li><li>d. Nguyên lý sự phát triển</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Nhân tố khách quan quyết định sự ra đời của triết học Mác:</div><ul><li>a. Nguyện vọng công nhân</li><li class="correct">b. Thực tiễn xã hội những năm 40 của thế kỷ XIX</li><li>c. Tiền đề khoa học</li><li>d. Thiên tài của Mác, Ăngghen</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Ba phát minh lớn làm tiền đề cho triết học Mác là:</div><ul><li>a. Thuyết nhật tâm...</li><li>b. Thuyết tiến hóa, điện tử...</li><li class="correct">c. Định luật bảo toàn, thuyết tế bào, học thuyết tiến hoá</li><li>d. Tia X, phóng xạ, điện tử</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Tiền đề lý luận trực tiếp của sự ra đời triết học Mác là:</div><ul><li>a. Triết học cổ điển Anh</li><li class="correct">b. Triết học cổ điển Đức</li><li>c. Kinh tế chính trị cổ điển Anh</li><li>d. CNXH không tưởng Pháp</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Đại biểu tiêu biểu của kinh tế chính trị cổ điển Anh là:</div><ul><li class="correct">a. Adam Smith, David Ricardo</li><li>b. Karl Marx, Friedrich Engels</li><li>c. Charles Darwin, Newton</li><li>d. Saint Simon, Fourier</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Chủ nghĩa xã hội không tưởng Pháp có các đại biểu là:</div><ul><li>a. Hêghen và Phơiơbắc</li><li class="correct">b. Saint Simon và Charles Fourier</li><li>c. Adam Smith và Ricardo</li><li>d. Lênin và Xtalin</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Điều kiện kinh tế - xã hội tiên quyết dẫn đến sự ra đời triết học Mác là:</div><ul><li>a. Cơ sở hạ tầng</li><li>b. Đấu tranh giai cấp</li><li>c. Quan hệ sản xuất</li><li class="correct">d. Sự phát triển của lực lượng sản xuất</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-2">
+        <div class="lesson-title">Bài 2: Vật chất và Ý thức</div>
+        <div class="quiz-card"><div class="question">Câu 1: Chủ nghĩa duy vật siêu hình có hạn chế là:</div><ul><li>a. Tuyệt đối hóa ý thức</li><li>b. Ý thức nguồn gốc vật chất</li><li>c. Vật chất sinh ra ý thức</li><li class="correct">d. Tuyệt đối hóa vật chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Nguyên tắc phương pháp luận rút ra từ mối quan hệ vật chất và ý thức:</div><ul><li>a. Coi nhẹ khách quan</li><li class="correct">b. Tôn trọng tính khách quan, phát huy tính năng động chủ quan</li><li>c. Phủ nhận chủ quan</li><li>d. Dựa vào tôn giáo</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Quan điểm duy tâm về mối quan hệ vật chất và ý thức:</div><ul><li>a. Cùng tồn tại</li><li>b. Vật chất trước</li><li>c. Do siêu nhiên</li><li class="correct">d. Ý thức là cái có trước, vật chất chỉ là sản phẩm của ý thức</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Khi ý thức phản ánh đúng hiện thực khách quan, nó có thể:</div><ul><li class="correct">a. Định hướng chính xác cho hoạt động, thúc đẩy sáng tạo</li><li>b. Ngăn cản hoạt động</li><li>c. Hoạt động thụ động</li><li>d. Không dám hành động</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Theo duy vật biện chứng, nội dung của ý thức được quyết định bởi:</div><ul><li>a. Ý niệm tuyệt đối</li><li class="correct">b. Hiện thực khách quan và hoạt động thực tiễn</li><li>c. Quy luật siêu hình</li><li>d. Cảm xúc chủ quan</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Tính độc lập tương đối của ý thức thể hiện ở chỗ:</div><ul><li class="correct">a. Ý thức có thể đi trước hoặc lạc hậu so với hiện thực</li><li>b. Ý thức quyết định vật chất</li><li>c. Tách rời khách quan</li><li>d. Bất biến</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Trong nhận thức và hoạt động thực tiễn cần:</div><ul><li class="correct">a. Xuất phát từ hiện thực khách quan</li><li>b. Ý niệm tuyệt đối</li><li>c. Tính chủ quan</li><li>d. Phát minh khoa học</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Ý thức tác động trở lại vật chất thông qua:</div><ul><li>a. Tinh thần thuần túy</li><li class="correct">b. Hoạt động thực tiễn của con người</li><li>c. Giấc mơ cá nhân</li><li>d. Niềm tin siêu nhiên</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Vật chất quyết định sự vận động và phát triển của ý thức vì:</div><ul><li>a. Không ảnh hưởng</li><li class="correct">b. Mọi biến đổi của vật chất sớm muộn đều kéo theo sự thay đổi của ý thức</li><li>c. Ý thức nguồn gốc vật chất</li><li>d. Tồn tại độc lập</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Xác định đáp án ĐÚNG về vai trò của ý thức:</div><ul><li>a. Không sáng tạo thế giới</li><li>b. Không cải biến hiện thực</li><li>c. Thông qua khoa học</li><li class="correct">d. Ý thức cải biến hiện thực khách quan thông qua hoạt động thực tiễn</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-3">
+        <div class="lesson-title">Bài 3: Phép biện chứng - Sự phát triển</div>
+        <div class="quiz-card"><div class="question">Câu 1: Phát triển chỉ là tăng giảm lượng, không đổi chất là quan điểm của:</div><ul><li class="correct">a. Chủ nghĩa duy vật siêu hình</li><li>b. Duy tâm chủ quan</li><li>c. Duy vật biện chứng</li><li>d. Duy tâm khách quan</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Đặc điểm chung của sự phát triển là:</div><ul><li>a. Đường thẳng tắp</li><li class="correct">b. Tính tiến lên theo đường xoáy ốc</li><li>c. Đường tròn tịnh tiến</li><li>d. Đường tròn khép kín</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Nguồn gốc của sự phát triển:</div><ul><li>a. Trong tư duy con người</li><li class="correct">b. Trong chính bản thân sự vật</li><li>c. Bên ngoài sự vật</li><li>d. Tư duy thượng đế</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Phát triển là sự vận động theo khuynh hướng:</div><ul><li class="correct">a. Tiến bộ/Đi lên</li><li>b. Xuống dưới</li><li>c. Biến đổi ngang</li><li>d. Tiến hóa lùi</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Phát triển mang tính chất: ..., khách quan, phổ biến, đa dạng:</div><ul><li class="correct">a. quy luật</li><li>b. khoa học</li><li>c. chủ quan</li><li>d. kế thừa</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Phát triển diễn ra trong tự nhiên, xã hội, tư duy thể hiện tính:</div><ul><li class="correct">a. Phổ biến</li><li>b. Độc nhất</li><li>c. Khách quan</li><li>d. Chủ quan</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Phát triển là một trường hợp của:</div><ul><li class="correct">a. Vận động</li><li>b. Tiến hóa</li><li>c. Tiến lên</li><li>d. Đột phá</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Tính khách quan của phát triển thể hiện:</div><ul><li>a. Sản phẩm tư duy</li><li>b. Khi con người mong muốn</li><li class="correct">c. Phát triển diễn ra độc lập với ý thức của con người</li><li>d. Phụ thuộc ý thức</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Tính phổ biến của phát triển thể hiện:</div><ul><li>a. Trong tư duy</li><li>b. Hiện tượng cá biệt</li><li class="correct">c. Phát triển diễn ra trong tất cả các lĩnh vực</li><li>d. Chỉ tự nhiên</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Ý nghĩa phương pháp luận của nguyên lý phát triển:</div><ul><li>a. Trạng thái bất biến</li><li>b. Phủ định mọi cái cũ</li><li>c. Chỉ hiện tại</li><li class="correct">d. Xem xét sự vật trong vận động, phát hiện xu hướng</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-4">
+        <div class="lesson-title">Bài 4: Nguyên nhân và Kết quả</div>
+        <div class="quiz-card"><div class="question">Câu 1: "Gieo nhân nào gặt quả ấy" thuộc cặp phạm trù:</div><ul><li>a. Cái chung - riêng</li><li>b. Tất nhiên - ngẫu nhiên</li><li class="correct">c. Nguyên nhân - kết quả</li><li>d. Bản chất - hiện tượng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Kết quả chỉ những ... do tác động lẫn nhau gây ra:</div><ul><li>a. thay đổi</li><li>b. đổi khác</li><li class="correct">c. biến đổi</li><li>d. tráo đổi</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Phạm trù chỉ sự tác động lẫn nhau gây ra biến đổi:</div><ul><li class="correct">a. Nguyên nhân</li><li>b. Nội dung</li><li>c. Khả năng</li><li>d. Bản chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Các tính chất của mối liên hệ nhân quả:</div><ul><li>a. Khách quan, đa dạng, tất yếu</li><li class="correct">b. Khách quan, phổ biến, tất yếu</li><li>c. Kế thừa, khách quan, đa dạng</li><li>d. Kế thừa, đa dạng, phổ biến</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Khác nhau giữa nguyên nhân và nguyên cớ:</div><ul><li>a. Giống nhau</li><li>b. Nguyên cớ quyết định</li><li>c. Nguyên nhân không sinh kết quả</li><li class="correct">d. Nguyên nhân sinh kết quả, nguyên cớ thì không</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Mối liên hệ nhân quả là:</div><ul><li class="correct">a. Cái vốn có của sự vật</li><li>b. Hoạt động con người</li><li>c. Phụ thuộc ý thức</li><li>d. Do thượng đế</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Nội dung cặp phạm trù luôn mang tính:</div><ul><li>a. Duy tâm</li><li>b. Duy vật</li><li>c. Chủ quan</li><li class="correct">d. Khách quan</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Sự tác động trở lại của kết quả đối với nguyên nhân:</div><ul><li>a. Không ảnh hưởng</li><li>b. Thay thế hoàn toàn</li><li>c. Biến mất hoàn toàn</li><li class="correct">d. Thúc đẩy hoặc kìm hãm nguyên nhân</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Tính khách quan của liên hệ nhân quả:</div><ul><li>a. Sản phẩm niềm tin</li><li>b. Trong tư duy</li><li>c. Theo mong muốn</li><li class="correct">d. Là cái vốn có của sự vật</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Ý nghĩa phương pháp luận của quan hệ nhân quả:</div><ul><li>a. Không cần nguyên nhân</li><li>b. Dựa vào ý chí</li><li class="correct">c. Muốn loại bỏ hiện tượng phải loại bỏ nguyên nhân</li><li>d. Chỉ quan tâm kết quả</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-5">
+        <div class="lesson-title">Bài 5: Quy luật Lượng - Chất</div>
+        <div class="quiz-card"><div class="question">Câu 1: "Tích tiểu thành đại" thể hiện quy luật:</div><ul><li>a. Giá trị thặng dư</li><li>b. Mâu thuẫn</li><li>c. Phủ định</li><li class="correct">d. Quy luật lượng - chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Chất là khái niệm dùng để chỉ tính quy định ... vốn có:</div><ul><li class="correct">a. khách quan</li><li>b. chủ quan</li><li>c. vô cơ</li><li>d. hữu cơ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: ... làm cho tất cả các mặt, yếu tố sự vật thay đổi:</div><ul><li>a. Bước nhảy tức thời</li><li>b. Bước nhảy dần dần</li><li class="correct">c. Bước nhảy toàn bộ</li><li>d. Bước nhảy cục bộ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Quy luật chuyển hóa lượng - chất chỉ ra:</div><ul><li>a. Bản chất phát triển</li><li class="correct">b. Cách thức của sự phát triển</li><li>c. Nguồn gốc</li><li>d. Khuynh hướng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Độ là phạm trù dùng để chỉ:</div><ul><li>a. Chất cũ mất đi</li><li class="correct">b. Khoảng giới hạn lượng chưa làm biến đổi chất</li><li>c. Lượng làm biến đổi chất</li><li>d. Sự biến đổi cả hai</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Khái niệm chỉ thời điểm thay đổi lượng đủ đổi chất:</div><ul><li class="correct">a. Điểm nút</li><li>b. Chất</li><li>c. Lượng</li><li>d. Độ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Thuộc tính nào nói lên chất của sự vật?</div><ul><li>a. Chung</li><li>b. Riêng</li><li class="correct">c. Cơ bản</li><li>d. Chủ yếu</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Tính quy định nói lên quy mô, trình độ phát triển:</div><ul><li>a. Điểm nút</li><li>b. Độ</li><li class="correct">c. Lượng</li><li>d. Chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Tư tưởng bảo thủ, trì trệ do vi phạm quy luật:</div><ul><li>a. Mâu thuẫn</li><li>b. Nhân - quả</li><li>c. Phủ định</li><li class="correct">d. Quy luật lượng – chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Tư tưởng nóng vội, đốt cháy giai đoạn vi phạm quy luật:</div><ul><li>a. Mâu thuẫn</li><li>b. Cung - cầu</li><li>c. Phủ định</li><li class="correct">d. Quy luật lượng - chất</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-6">
+        <div class="lesson-title">Bài 6: Thực tiễn và Nhận thức</div>
+        <div class="quiz-card"><div class="question">Câu 1: Nguyên tắc cơ bản khi vận dụng thực tiễn:</div><ul><li>a. Ý chí cá nhân</li><li class="correct">b. Phải lấy thực tiễn làm tiêu chuẩn kiểm tra chân lý</li><li>c. Đồng thuận số đông</li><li>d. Trực giác tuyệt đối</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Hình học bắt nguồn từ nhu cầu đo đạc ruộng đất phản ánh:</div><ul><li>a. Động lực</li><li class="correct">b. Cơ sở của hoạt động nhận thức</li><li>c. Tiêu chuẩn</li><li>d. Mục đích</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Quan điểm nào sau đây là SAI?</div><ul><li>a. Thực tiễn không lý luận mù quáng</li><li>b. Lý luận không thực tiễn suông</li><li class="correct">c. Lý luận có thể phát triển không cần thực tiễn</li><li>d. Thực tiễn là cơ sở nhận thức</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Thực tiễn là cơ sở nhận thức vì:</div><ul><li class="correct">a. Cung cấp tài liệu, điều kiện cho nhận thức</li><li>b. Tồn tại độc lập</li><li>c. Trong tư duy</li><li>d. Phản ánh thụ động</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Thực tiễn là động lực nhận thức vì:</div><ul><li>a. Hạn chế nhận thức</li><li class="correct">b. Thực tiễn luôn đặt ra nhu cầu, nhiệm vụ và phương hướng</li><li>c. Tách rời nhận thức</li><li>d. Không tạo yêu cầu</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Thực tiễn là mục đích nhận thức vì:</div><ul><li>a. Giá trị tự thân</li><li>b. Không liên quan đời sống</li><li class="correct">c. Mọi tri thức chỉ ý nghĩa khi vận dụng vào thực tiễn</li><li>d. Thỏa mãn tò mò</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Tri thức con người ngày càng hoàn thiện:</div><ul><li>a. Khả năng tổng hợp</li><li>b. Hệ thống cũ</li><li class="correct">c. Nhờ quá trình hoạt động thực tiễn của con người</li><li>d. Thế giới bộc lộ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Ý nghĩa phương pháp luận của thực tiễn với nhận thức:</div><ul><li class="correct">a. Nhận thức phải gắn liền nhu cầu thực tiễn</li><li>b. Phục vụ tinh thần</li><li>c. Dựa vào lý luận</li><li>d. Coi trọng trực giác</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Thực tiễn là tiêu chuẩn chân lý là quan điểm:</div><ul><li>a. Duy tâm chủ quan</li><li class="correct">b. Duy vật biện chứng</li><li>c. Duy vật siêu hình</li><li>d. Duy tâm khách quan</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Tính tuyệt đối của thực tiễn thể hiện:</div><ul><li>a. Phạm vi cá nhân</li><li>b. Không phân biệt đúng sai</li><li class="correct">c. Thực tiễn là tiêu chuẩn khách quan duy nhất</li><li>d. Thay đổi liên tục</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-7">
+        <div class="lesson-title">Bài 7: Cơ sở hạ tầng & Kiến trúc thượng tầng</div>
+        <div class="quiz-card"><div class="question">Câu 1: Bộ phận quyền lực mạnh nhất kiến trúc thượng tầng:</div><ul><li>a. Đạo đức</li><li class="correct">b. Nhà nước</li><li>c. Tôn giáo</li><li>d. Tư tưởng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Kiến trúc thượng tầng là:</div><ul><li>a. Tư tưởng thống trị</li><li>b. Hệ thống chính trị</li><li class="correct">c. Toàn bộ những quan điểm, tư tưởng với thiết chế tương ứng</li><li>d. Đời sống vật chất, tinh thần</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Xây dựng xã hội mới phải tác động: Lực lượng sản xuất, quan hệ sản xuất và...</div><ul><li>a. Luật pháp</li><li class="correct">b. kiến trúc thượng tầng</li><li>c. Bộ máy</li><li>d. Giai cấp lãnh đạo</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Theo duy vật lịch sử, cơ sở hạ tầng là:</div><ul><li>a. Nền tảng vật chất: Đường, điện...</li><li>b. Kết cấu kinh tế hợp lý</li><li class="correct">c. Toàn bộ quan hệ sản xuất hợp thành cơ cấu kinh tế</li><li>d. Toàn bộ quan hệ sản xuất vật chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Theo duy vật lịch sử, cơ sở hạ tầng là:</div><ul><li>a. Quan hệ sản xuất</li><li class="correct">b. Cơ cấu kinh tế của một xã hội</li><li>c. Điện, đường, trường, trạm</li><li>d. Quan điểm tư tưởng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Quan hệ giữa cơ sở hạ tầng và kiến trúc thượng tầng biểu hiện:</div><ul><li>a. Tồn tại và ý thức xã hội</li><li class="correct">b. Quan hệ giữa kinh tế và chính trị</li><li>c. Vật chất và tinh thần</li><li>d. Cá nhân và xã hội</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Tác động trực tiếp của kiến trúc thượng tầng thông qua:</div><ul><li>a. Đảng phái</li><li class="correct">b. Nhà nước</li><li>c. Giáo hội</li><li>d. Đoàn thể</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Trong hình thái kinh tế - xã hội:</div><ul><li>a. Thượng tầng quy định hạ tầng</li><li>b. Tách biệt</li><li class="correct">c. Kiến trúc thượng tầng và cơ sở hạ tầng có quan hệ biện chứng</li><li>d. Đồng nhất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Vai trò quyết định của hạ tầng với thượng tầng thể hiện:</div><ul><li class="correct">a. Hạ tầng thay đổi thì thượng tầng cũng thay đổi</li><li>b. Không phụ thuộc</li><li>c. Hạ tầng xuất hiện sau</li><li>d. Thượng tầng đổi thì hạ tầng đổi</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Yếu tố quyết định trong cơ sở hạ tầng:</div><ul><li class="correct">a. Quan hệ sản xuất thống trị</li><li>b. Ngành kinh tế chủ đạo</li><li>c. Mầm mống</li><li>d. Tàn dư</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-8">
+        <div class="lesson-title">Bài 8: Giai cấp và Đấu tranh giai cấp</div>
+        <div class="quiz-card"><div class="question">Câu 1: Định nghĩa "giai cấp" là của nhà kinh điển nào?</div><ul><li>a. Các. Mác</li><li class="correct">b. V.I. Lênin</li><li>c. Ph. Ăngghen</li><li>d. Hêghen</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Giai cấp khác nhau trước hết và chủ yếu là:</div><ul><li>a. Thu nhập</li><li>b. Năng lực</li><li>c. Vai trò</li><li class="correct">d. Địa vị kinh tế</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Cơ sở phân biệt vị trí giai cấp:</div><ul><li>a. Lực lượng xã hội</li><li class="correct">b. Khác nhau về sở hữu tư liệu sản xuất</li><li>c. Tổ chức quản lý</li><li>d. Phân phối</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Đấu tranh giai cấp của tập đoàn người có lợi ích...:</div><ul><li>a. đối lập</li><li class="correct">b. đối kháng</li><li>c. đối nghịch</li><li>d. đối đầu</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Đấu tranh giai cấp chống bọn có...:</div><ul><li>a. cầm quyền</li><li class="correct">b. đặc quyền, đặc lợi</li><li>c. thống trị, bóc lột</li><li>d. lãnh đạo</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Câu trả lời SAI về giai cấp:</div><ul><li>a. Vai trò quản lý</li><li class="correct">b. Về ngôn ngữ, chính trị, văn hóa</li><li>c. Quan hệ sở hữu</li><li>d. Phân phối sản phẩm</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Đấu tranh giai cấp là một... của lịch sử:</div><ul><li>a. ái lực</li><li>b. nguồn gốc</li><li>c. nhân tố</li><li class="correct">d. động lực</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Nguồn gốc quyết định phân chia giai cấp:</div><ul><li>a. Sắc tộc</li><li>b. Tài năng</li><li class="correct">c. Kinh tế</li><li>d. Tôn giáo</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Vai trò đấu tranh giai cấp:</div><ul><li class="correct">a. Động lực thúc đẩy xã hội phát triển</li><li>b. Hết mâu thuẫn</li><li>c. Phải liên minh</li><li>d. Tự rút lui</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Thực chất quan hệ giai cấp là tập đoàn người này...</div><ul><li>a. thống trị kinh tế</li><li>b. thống trị chính trị</li><li>c. chiếm đoạt vị trí</li><li class="correct">d. chiếm đoạt lao động</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-9">
+        <div class="lesson-title">Bài 9: Nhà nước và Cách mạng xã hội</div>
+        <div class="quiz-card"><div class="question">Câu 1: Nhà nước là tổ chức giai cấp... về kinh tế:</div><ul><li>a. bóc lột</li><li>b. bị trị</li><li class="correct">c. thống trị</li><li>d. số đông</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: CM xó hội là thay đổi căn bản về chất của...</div><ul><li>a. chế độ kinh tế</li><li class="correct">b. hình thái kinh tế - xã hội</li><li>c. chính quyền</li><li>d. chế độ chính trị</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Điểm giống giữa CM xã hội và đảo chính:</div><ul><li class="correct">a. Giành chính quyền nhà nước</li><li>b. Nhà nước quân chủ</li><li>c. Dân chủ</li><li>d. Địa phương</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Nguồn gốc trực tiếp dẫn đến CM xã hội:</div><ul><li>a. Thống trị - bị trị gay gắt</li><li>b. Tư sản - vô sản</li><li class="correct">c. Lực lượng sản xuất - Quan hệ sản xuất lỗi thời</li><li>d. Nhân dân - thống trị</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Nguyên nhân sâu xa CM xã hội:</div><ul><li class="correct">a. Mâu thuẫn lực lượng sản xuất và quan hệ sản xuất</li><li>b. Giàu - nghèo</li><li>c. Tranh quyền lực</li><li>d. Theo lý tưởng</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Chức năng nhà nước có vai trò quyết định:</div><ul><li class="correct">a. Chức năng thống trị chính trị</li><li>b. Đối ngoại</li><li>c. Xã hội</li><li>d. Đối nội</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Kiểu nhà nước số đông thống trị số ít:</div><ul><li>a. Chiếm hữu nô lệ</li><li class="correct">b. Nhà nước vô sản</li><li>c. Phong kiến</li><li>d. Tư sản</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Chính thể quân chủ là:</div><ul><li>a. Của nhân dân</li><li>b. Qua bầu cử</li><li>c. Thiểu số</li><li class="correct">d. Chính quyền của một người</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Chính thể quý tộc là:</div><ul><li class="correct">a. Của thiểu số tương đối nhỏ hẹp</li><li>b. Nhân dân</li><li>c. Một người</li><li>d. Bầu cử</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Nhà nước trong thời kỳ quá độ:</div><ul><li class="correct">a. Nhà nước chuyên chính vô sản</li><li>b. Chuyên chính tư sản</li><li>c. Phong kiến chuyên quyền</li><li>d. Tập quyền</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-10">
+        <div class="lesson-title">Bài 10: Ý thức xã hội</div>
+        <div class="quiz-card"><div class="question">Câu 1: Giai cấp khác nhau có điều kiện... khác nhau thì xã hội cũng khác:</div><ul><li>a. ý thức</li><li class="correct">b. sinh hoạt</li><li>c. hưởng thụ</li><li>d. tinh thần</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Đặc điểm nổi bật của tâm lý xã hội:</div><ul><li>a. Kinh nghiệm hàng ngày</li><li>b. Bản chất tồn tại</li><li>c. Khái quát</li><li class="correct">d. Phản ánh tình cảm, tâm trạng của xã hội</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Đặc điểm ý thức xã hội thông thường:</div><ul><li>a. Tình cảm cộng đồng</li><li class="correct">b. Phản ánh trực tiếp điều kiện sinh sống hàng ngày</li><li>c. Trừu tượng</li><li>d. Bản chất</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Luận điểm SAI về tồn tại xã hội:</div><ul><li>a. Yếu tố vật chất</li><li>b. Khái niệm cơ bản</li><li>c. PTSX chi phối</li><li class="correct">d. Bao gồm cả phương thức sản xuất tinh thần</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Tồn tại xó hội là điều kiện sinh hoạt... của xã hội:</div><ul><li class="correct">a. vật chất</li><li>b. dân cư</li><li>c. xã hội</li><li>d. tinh thần</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Tư tưởng thống trị là tư tưởng giai cấp...:</div><ul><li>a. bị trị</li><li>b. đa số</li><li>c. bóc lột</li><li class="correct">d. giai cấp thống trị xã hội</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Vai trò ý thức cá nhân với ý thức xã hội:</div><ul><li class="correct">a. Phương thức biểu hiện</li><li>b. Quyết định</li><li>c. Độc lập</li><li>d. Tổng số</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Ý thức xã hội là:</div><ul><li>a. Tâm lý, hệ tư tưởng</li><li>b. Phong tục</li><li>c. Thông thường, lý luận</li><li class="correct">d. Mặt tinh thần của đời sống xã hội</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Ý thức xã hội và ý thức cá nhân:</div><ul><li>a. Xã hội sinh cá nhân</li><li class="correct">b. Có quan hệ biện chứng với nhau</li><li>c. Cá nhân sinh xã hội</li><li>d. Tách biệt</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Yếu tố KHÔNG thuộc tồn tại xã hội:</div><ul><li>a. Tự nhiên</li><li class="correct">b. Các giáo lý tôn giáo</li><li>c. Dân số</li><li>d. Phương thức sản xuất</li></ul></div>
+    </section>
+
+    <section class="lesson-section theme-11">
+        <div class="lesson-title">Bài 11: Con người và Quần chúng nhân dân</div>
+        <div class="quiz-card"><div class="question">Câu 1: Cá nhân thể hiện tính đơn nhất là con người...:</div><ul><li class="correct">a. cụ thể</li><li>b. cá biệt</li><li>c. đơn lẻ</li><li>d. xác định</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 2: Bản chất con người được quyết định bởi:</div><ul><li>a. Giáo dục</li><li>b. Di truyền</li><li class="correct">c. Các mối quan hệ xã hội</li><li>d. Nỗ lực cá nhân</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 3: Giải phóng con người toàn diện bao gồm:</div><ul><li>a. Xã hội, giai cấp, dân tộc, nhân loại</li><li>b. Cá nhân, giai cấp, dân tộc, thế giới</li><li>c. Tập thể, giai cấp</li><li class="correct">d. Cá nhân, giai cấp, dân tộc, nhân loại</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 4: Lợi ích cá nhân và xã hội thống nhất hữu cơ trong:</div><ul><li>a. Tư bản</li><li class="correct">b. Xã hội xã hội chủ nghĩa</li><li>c. Nô lệ</li><li>d. Phong kiến</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 5: Lực lượng quyết định lịch sử:</div><ul><li>a. Các cá nhân</li><li class="correct">b. Quần chúng nhân dân</li><li>c. Khoa học</li><li>d. Lãnh tụ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 6: Nhận thức bản chất con người thông qua:</div><ul><li>a. Phẩm chất năng lực</li><li class="correct">b. Tổng hòa các quan hệ xã hội</li><li>c. Tồn tại xã hội</li><li>d. Gia đình nhà trường</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 7: Quan hệ giữa cá nhân và xã hội:</div><ul><li>a. Không phụ thuộc</li><li>b. Cá nhân quyết định</li><li class="correct">c. Có mối quan hệ biện chứng với nhau</li><li>d. Không quan hệ</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 8: Nhân tố quyết định sáng tạo giá trị vật chất, tinh thần:</div><ul><li>a. Nhân dân lao động</li><li>b. Lãnh đạo</li><li class="correct">c. Quần chúng nhân dân</li><li>d. Con người cụ thể</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 9: Trong tính hiện thực, ... con người là tổng hòa quan hệ xã hội:</div><ul><li>a. tính cách</li><li class="correct">b. bản chất</li><li>c. bản thân</li><li>d. bản tính</li></ul></div>
+        <div class="quiz-card"><div class="question">Câu 10: Vĩ nhân xuất hiện trong phong trào quần chúng nhân dân là:</div><ul><li>a. tài giỏi</li><li>b. vĩ đại</li><li>c. tài năng</li><li class="correct">d. kiệt xuất</li></ul></div>
+    </section>
+
+</div>
+
+</body>
+</html>
